@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBot - Zero Waste Chat</title>
+    <link rel="stylesheet" href="style.css"> <!-- Optional if you want external CSS -->
+    <style>
+       body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0fff0;
+  display: flex;
+  flex-direction: column; /* usually the fles arranger from left to right but i want the conainer to show from top to bottom*/
+
+}
+
+header {
+  background-color: #2e7d32;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+#chat{   /* this where it holds all the messages */
+  flex: 1;  /* take up the space in the input box*/
+  padding: 16px;   
+  overflow-y: auto; /*controls the overflow(top to bottom) and overflo-x controls left to right*/
+  display: flex; /* flex box for the chat container  */
+  flex-direction: column; 
+  gap: 8px;
+}
+
+.msg {
+  padding: 0.6rem 1rem;
+  border-radius: 1rem;
+  max-width: 70%;
+}
+
+.user {
+  align-self: flex-end;
+  background-color: #c8e6c9;
+}
+
+.bot {
+  align-self: flex-start;
+  background-color: #e8f5e9;
+}
+
+#input-area {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: #fff;
+  border-top: 1px solid #ccc;
+}
+
+#input-area input {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid #bbb;
+  border-radius: 0.5rem;
+}
+
+#input-area button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2e7d32;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+    </style>
+</head>
+<body>
+<header>
+     <h1>♻️ EcoBot</h1> <!--the ecobot-->
+</header>
+<main id="chat"></main><!--this is showing a chat msg-->
+<div id="input-area">
+<input id="user-input"  type="text" placeholder="Ask me how to reduce waste…">
+<button id="send-btn">Send</button>
+</div>
+  <script src="ecobot.js"></script> <!--link this to the ecobot html -->
+</body>
+</html>

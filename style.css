@@ -1,0 +1,512 @@
+* {
+    margin: 0; 
+    padding: 0; /*resets all the margin and padding so it works in all borwers*/
+}
+
+body {
+    font-family: 'Lato', sans-serif; 
+    line-height: 1.6; /*  1.6 means the line height will be 1.6 times the font-size*/
+    color: #333; 
+    background-color: #f0f4f1; 
+}
+
+/* CSS Variables (Custom Properties) */
+:root { /* u declare th variables and it will be easier to use it later */
+    --primary: #3a8c6e; 
+    --primary-dark: #2a6b53; 
+    --primary-light: #c9e6d9; 
+    --accent: #ff7e67; /*the contrast color */
+    --accent-light: #050302; 
+    --text: #2d3436; 
+    --text-light: #636e72; 
+    --white: #ffffff; 
+    --off-white: #f8f9fa; 
+    --gradient-start: #3a8c6e; 
+    --gradient-end: #6fb89b; 
+}
+
+nav {
+    background-color: var(--white);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* Adds a subtle shadow to the navigation bar, giving it a lifted appearance. The values are: horizontal-offset, vertical-offset, blur-radius, and color with transparency. */
+    position: sticky; 
+    top: 0; /* 'top: 0' means it will stick to the very top  when scrolling. */
+    z-index: 1000; 
+}
+
+.nav-bar-container {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 25px; 
+    max-width: 1400px; 
+    margin: 0 auto; /* margiin left to right is 0 and the top bottom will be center cuz it is auto*/
+}
+
+.nav-bar-container h1 {
+    color: var(--primary); 
+    letter-spacing: 3px; 
+    font-weight: bold; 
+    transition: all 0.3s ease; 
+}
+
+.nav-bar-container ul {
+    display: flex; /* all the items to laid out horizontally. */
+    list-style: none; 
+}
+
+.nav-bar-container ul li {
+    margin-left: 3rem; /*add space between the hom and other*/}
+
+.nav-bar-container ul li a {
+    text-decoration: none; 
+    color: var(--text); 
+    font-weight: 500; 
+    font-size: 1.1rem; 
+    position: relative; 
+    padding-bottom: 5px; 
+    transition: color 0.3s ease; }
+
+.nav-bar-container ul li a:hover {
+    color: var(--primary);
+}
+
+.nav-bar-container ul li a::after {
+    content: ''; /* used for  pseudo-elements; creates an empty content box. */
+    position: absolute; 
+    width: 0; 
+    height: 2px; /* Sets the height of the underline. */
+    bottom: 0; 
+    left: 0; 
+    background-color: var(--primary); /* Sets the color of the underline. */
+    transition: width 0.3s ease; 
+}
+
+.nav-bar-container ul li a:hover::after {
+    width: 100%; /*  100% of the link's width, which creates animated hover effect. */
+}
+
+
+.hero {
+    
+    background:url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover; 
+    background-position: center; 
+    height: 85vh; /* Sets the height of the hero section to 85% of the viewport height, making it adapt to different screen sizes. */
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    text-align: center; 
+    color: var(--white);  
+    position: relative; /*later can use the elements '::after'  */
+}
+
+.hero::after {
+    content: ''; /* Required for pseudo-elements. */
+    position: absolute;
+    bottom: 0; 
+    left: 0; 
+    right: 0; 
+    height: 150px; }
+
+#hero-box {
+    padding: 2rem; 
+    z-index: 10; 
+    animation: fadeIn 1.5s ease-out; /*'fadeIn' keyframe animation to this element. 'ease-out' makes the animation end slowly.  appear smoothly. */
+    
+}
+
+#hero-box h1 {
+    margin-bottom: 1rem; 
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6); 
+    letter-spacing: 2px; 
+}
+
+#hero-box h3 {
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6); 
+    letter-spacing: 1px; 
+}
+
+.main-content {
+    max-width: 1200px; /* this  prevents it from becoming too wide on very large screens  */
+    margin: 0 auto;
+    padding: 4rem 2rem; /* 4erm=left to right and the 2rem =top to bottom */
+    position: relative; 
+}
+
+
+
+.zero-waste-intro {
+    display: grid; 
+    grid-template-columns: 2fr 1fr; 
+    gap: 3rem; /*3 rem gap is for  'intro-text' and 'stats-card' elements. */
+    margin-bottom: 6rem;
+    align-items: start; /*aligns it from top to bottom */
+
+}
+
+.intro-text {
+    background: var(--white); 
+    padding: 3rem;
+    border-radius: 15px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+    overflow: hidden; /* Hides any content that overflows the element's box, important for the '::before' pseudo-element's styling. */
+}
+
+
+
+.intro-text h2 {
+    color: var(--primary); 
+    font-size: 2.2rem; 
+    margin-bottom: 1.5rem; 
+    position: relative; 
+}
+
+.intro-text p {
+    font-size: 1.1rem; 
+    line-height: 1.8; 
+    color: var(--text-light); }
+
+.intro-text strong {
+    color: var(--primary);
+    font-weight: 600; 
+}
+
+.stats-card {
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); /* 135 is like the degree of the color like if it is 180 it is from left to right*/
+    color: var(--white);
+    padding: 2.5rem; 
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(58, 140, 110, 0.2); 
+}
+
+.stats-card h3 {
+    font-size: 1.6rem; 
+    margin-bottom: 2rem; /* Adds space below the heading. */
+    position: relative; 
+    padding-bottom: 10px; 
+}
+
+.stats-card h3::after {
+    content: ''; 
+    position: absolute; 
+    left: 0; 
+    bottom: 0; 
+    width: 190px; /* Sets the width of the underline. */
+    height: 2px; /* Sets the height of the underline. */
+    background-color: black; /* Sets the color of the underline to white. */
+}
+
+
+
+.stats-card ul li {
+    margin-bottom: 1.2rem; /* Adds space below each list item. */
+    font-size: 1.1rem; 
+    display: flex; 
+    align-items: center; }
+
+.stats-card ul li::before {
+    content: '•';  
+    margin-right: 10px;
+    font-size: 1.5rem; /* Makes the custom bullet point larger. */
+}
+
+.stats-card .progress {
+    width: 100%; /* Sets the width of the progress bar container to fill */
+    height: 10px; 
+    background-color: rgba(255, 255, 255, 0.3); 
+    border-radius: 5px; 
+    overflow: hidden; 
+    margin-bottom: 8px; /* Adds space below the progress bar. */
+}
+
+.stats-card .bar {
+    width: 87%; /* Sets the initial width of the progress bar filler. */
+    height: 100%; 
+    background-color: var(--white); 
+    border-radius: 5px; 
+    animation: progressBar 2s ease-out; 
+}
+
+.stats-card .percent {
+    font-size: 1rem; 
+    text-align: right; 
+}
+
+
+.examples-section {
+    margin-bottom: 6rem; /*add space below this section */
+}
+
+.examples-section h2 {
+    text-align: center; 
+    color: var(--primary); 
+    font-size: 2.2rem;
+    margin-bottom: 3rem; 
+    position: relative; 
+    padding-bottom: 15px; 
+}
+
+.examples-section h2::after {
+    content: '';
+    position: absolute; 
+    bottom: 0;
+    left: 40%; /* Move the  underline to the center . */
+    width: 180px; /* Sets the width of the underline. */
+    height: 4px; /* Sets the height of the underline. */
+    /* Creates a linear gradient for the underline. */
+    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+}
+
+.examples-grid {
+    display: grid; 
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2.5rem; /*gap between the grids*/
+}
+
+.example-card {
+    background-color: var(--white); 
+    border-radius: 15px;
+    overflow: hidden; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+    transition: transform 0.3s ease; 
+}
+
+.example-card:hover {
+    transform: translateY(-10px); /* Moves the card up by 10 pixels when hovered over, creating a subtle lift effect. */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1); /*makes a darker shadow when it is hovered */
+}
+
+.example-image {
+    height: 220px;
+    overflow: hidden; 
+    position: relative; }
+
+.example-image img {
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover;/* the image could be croped but it fits in*/
+    transition: transform 0.5s ease;
+}
+
+.example-card:hover .example-image img {
+    transform: scale(1.1); /* Zooms in the image by 10% when the parent card is hovered over, creating a dynamic effect. */
+}
+
+.example-content {
+    padding: 1.8rem; 
+}
+
+.example-content h3 {
+    color: var(--primary); 
+    font-size: 1.5rem; 
+    margin-bottom: 1rem;
+}
+
+.example-content p {
+    color: var(--text-light); 
+    line-height: 1.7; }
+
+.five-rs-section h2 {
+    text-align: center; 
+    color: var(--primary); 
+    font-size: 2.2rem; 
+    margin-bottom: 3rem; 
+    position: relative; 
+    padding-bottom: 15px; /* Adds padding below the heading for the underline. */
+}
+
+.five-rs-section h2::after {
+    content: ''; 
+    position: absolute;
+    bottom: 0; 
+    left: 40%; 
+    width: 80px; 
+    height: 3px; 
+    background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+}
+
+.rs-container {
+    display: flex; 
+    flex-wrap: wrap; /* Allows flex items to wrap onto multiple lines if they don't fit on a single line. This is crucial for responsiveness. */
+    justify-content: center; 
+    gap: 2rem; 
+}
+
+.rs-item {
+    /* 
+       - 'flex-grow: 1': Allows the item to grow and take up available space.
+       - 'flex-shrink: 1': Allows the item to shrink if there's not enough space.
+       - 'flex-basis: 200px': Sets the initial size of the item before any growing or shrinking occurs.*/
+    flex: 1 1 200px;
+    max-width: 300px; 
+    background: var(--white); 
+    padding: 2rem; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+    text-align: center; 
+    transition: transform 0.3s ease; 
+}
+
+.rs-item:hover {
+    transform: translateY(-5px); /* Moves the item up slightly on hover. */
+}
+
+.rs-item .icon {
+    font-size: 2.5rem; /* Sets the font size of the icon. */
+    margin-bottom: 1rem; 
+    display: inline-block; 
+    background: var(--primary-light);
+    width: 70px; /* Sets the width of the icon's circle. */
+    height: 70px; /* Sets the height of the icon's circle. */
+    line-height: 70px; /* Vertically centers the icon within its circular background. */
+    border-radius: 50%; /* Makes the background a perfect circle. */
+}
+
+.rs-item h3 {
+    color: var(--primary); 
+    margin-bottom: 1rem; 
+    font-size: 1.5rem;
+}
+
+.rs-item p {
+    color: var(--text-light); 
+    line-height: 1.7; }
+
+.eco-bot {
+    position: fixed; 
+    bottom: 30px; 
+    right: 30px; 
+    z-index: 100; /* Ensures the eco-bot appears on top of other content. */
+    transition: transform 0.3s ease; }
+
+.eco-bot img {
+    width: 80px; 
+    height: 80px;
+    border-radius: 50%; 
+    object-fit: cover; 
+    border: 4px solid transparent; 
+    background: linear-gradient(45deg,  #3498db, #9b59b6) border-box;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Adds a shadow to the eco-bot image. */
+    transition: all 0.3s ease; /* Smoothly animates all changes over 0.3 seconds. */
+}
+
+.eco-bot:hover {
+    transform: scale(1.1) rotate(10deg); /* When hovered, the eco-bot scales up by 10% and rotates 10 degrees, making it interactive. */
+}
+
+.eco-bot:hover::after {
+    opacity: 1; /* Makes the pseudo-element fully opaque on hover. */
+    transform: translateX(-50%) translateY(0); /* Resets the Y translation (if any was applied) and centers the X translation, possibly for a tooltip effect if combined with other styles. */
+}
+
+.simple-footer {
+    background-color: #eaf7e1;
+    text-align: center; 
+    padding: 10px 0; 
+    font-size: 14px; 
+    color: #2d4a22; 
+    margin-top: 40px; 
+}
+
+
+/*   'fadeIn' --> define styles at different points in the animation (e.g., 'from' and 'to', or percentages like 0%, 50%, 100%). */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px); 
+    }
+    to {
+        opacity: 1; /* At the end of the animation (100%), the element is fully opaque. */
+        transform: translateY(0); /* And it moves to its original vertical position*/
+                                      
+    }
+}
+
+@keyframes progressBar {
+    from {
+        width: 0; /* At the start of the animation (0%), the progress bar has no width. */
+    }
+    to {
+        width: 87%; /* At the end of the animation (100%), the progress bar expands to 87% of its container's width.
+                       This creates a visual effect of the progress bar filling up. */
+    }
+}
+
+
+@media (max-width: 992px) { /*by css rules it should 992 px or less */
+    .zero-waste-intro {
+        grid-template-columns: 1fr; /*change column,  and  stacks the content vertically on smaller screens. */
+    }
+
+    .examples-grid {
+        grid-template-columns: repeat(2, 1fr); /* Changes the example grid from three columns to two columns, making cards larger and better suited for tablet views. */
+    }
+
+    .rs-container {
+        justify-content: space-around; /* Adjusts the horizontal spacing of flex items in the '.rs-container' to distribute them with space around each item. */
+    }
+
+    .rs-item {
+        /* Adjusts the flex basis for '.rs-item' elements.
+           'flex: 0 1 calc(50% - 2rem);' means:
+           - 'flex-grow: 0': Don't grow.
+           - 'flex-shrink: 1': Allow shrinking.
+           - 'flex-basis: calc(50% - 2rem)': Set the base width to almost 50% of the container width, accounting for the gap.
+           This helps create two items per row on tablets while respecting gaps. */
+        flex: 0 1 calc(50% - 2rem);
+    }
+}
+
+
+@media (max-width: 768px) {
+    .nav-bar-container {
+        flex-direction: column; /* Changes the direction of flex items in the navigation bar from horizontal to vertical, stacking the logo and navigation links. */
+        padding: 1rem; /* Reduces the padding of the navigation bar container. */
+    }
+
+    .nav-bar-container ul {
+        margin-top: 1rem; /* Adds space above the navigation links when they are stacked. */
+    }
+
+    .nav-bar-container ul li {
+        margin-left: 1rem; /* Adjusts the left margin for list items. */
+        margin-right: 1rem; /* Adds a right margin to ensure even spacing between stacked list items. */
+    }
+
+    /* !important explained: This declaration is used to override any other declarations for the same property, even if they have higher specificity. While generally discouraged for maintainability, it can be useful for quickly ensuring styles apply in specific responsive scenarios. */
+    #hero-box h1 {
+        font-size: 48px !important; /* Forces the font size of the hero heading to 48px on these screens. */
+    }
+
+    #hero-box h3 {
+        font-size: 28px !important; /* Forces the font size of the hero sub-heading to 28px. */
+    }
+
+    .hero {
+        height: 70vh; /* Reduces the height of the hero section to 70% of the viewport height. */
+    }
+
+    .examples-grid {
+        grid-template-columns: 1fr; /* Changes the example grid to a single column, making each card full-width on smaller screens. */
+    }
+
+    .rs-item {
+        flex: 0 1 100%; /* Makes each 'rs-item' take up the full width of its container, ensuring they stack vertically. */
+    }
+}
+
+/* @media (max-width: 480px) explained:
+   This Media Query applies rules when the viewport width is 480 pixels or less, typically for smaller mobile phones. */
+@media (max-width: 480px) {
+    #hero-box h1 {
+        font-size: 36px !important; /* Further reduces the font size of the hero heading for very small screens. */
+    }
+
+    #hero-box h3 {
+        font-size: 22px !important; /* Further reduces the font size of the hero sub-heading. */
+    }
+
+    .intro-text, .stats-card {
+        padding: 1.8rem; /* Reduces the padding for these cards to optimize space on very small screens. */
+    }
+}

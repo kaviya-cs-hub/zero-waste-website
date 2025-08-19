@@ -1,0 +1,459 @@
+
+    :root {                                  /*these are pseudo-claxs that we store the vairbale in then we can use later 
+                                                ex: --vairable name:value
+                                                how u use it can be like background-color:var(--green-theme);*/    
+      --green-theme: #4CAF50;
+      --blue-theme: #3498db;
+      --purple-theme: #9b59b6;
+      --orange-theme: #e67e22;
+      --teal-theme: #1abc9c;
+      --yellow-theme: #f1c40f;
+      --text-color: #333;
+      --light-bg: #f8f9fa;
+      --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+
+    * {
+      margin: 0; /* both margin and padding removes the margin and padding inside to starts with a clean slate  */
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+     nav {
+                background-color: white;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+                position: sticky; 
+                top: 0; 
+                z-index: 1000; 
+            }
+
+            .nav-bar-container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 25px;
+                max-width: 1400px;
+                margin: 0 auto; /*center the nav bar */
+            }
+
+            .nav-bar-container h1 {
+                color: #3a8c6e;
+                letter-spacing: 3px;
+                font-weight: 700;
+                transition: all 0.3s ease; /* ease cuz help to run it smoothly*/
+            }
+
+            .nav-bar-container ul {
+                display: flex;
+                list-style: none;
+            }
+
+            .nav-bar-container ul li {
+                margin-left: 3rem;
+            }
+
+            .nav-bar-container ul li a {
+                text-decoration: none;
+                color:  #2d3436;
+                font-weight: 500;
+                font-size: 1.1rem;
+                position: relative;
+                padding-bottom: 5px;
+                transition: color 0.3s ease;
+            }
+
+            .nav-bar-container ul li a:hover {
+                color: #3a8c6e;
+            }
+
+            .nav-bar-container ul li a::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: 0;
+                left: 0;
+                background-color: #3a8c6e;
+                transition: width 0.3s ease;
+            }
+
+            .nav-bar-container ul li a:hover::after {
+                width: 100%;
+            }
+    body {
+      background-color: var(--light-bg); /*  we are using from root*/
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    
+    .holder {
+      max-width: 1200px;
+      margin: 0 auto;     /* 0-enusre the margin top and below no space and margin-left/right is auto so center horizontally  */
+      padding: 32px;
+    }
+    
+    h1 {
+      text-align: center;
+      background: linear-gradient(45deg, #3498db, #9b59b6, #1abc9c, #4CAF50);
+      background-size: 300% 300%;
+      background-clip: text; /*only show the background where the text appears  */
+      color: transparent;  /* the actual color will  be invinsible so we can see the background color */
+      font-size: 3rem;
+      margin-bottom: 2rem; 
+      padding-bottom: 1rem; 
+      animation: gradient 8s ease infinite;
+    }
+    
+ @keyframes gradient {
+  /* At the start of the animation (0% time), 
+     show the gradient from the left edge */
+  0% {
+    background-position: 0% 50%;
+  }
+
+  /* Halfway through the animation (50% time), 
+     shift the gradient fully to the right */
+  50% {
+    background-position: 100% 50%;
+  }
+
+  /* At the end of the animation (100% time), 
+     move the gradient back to the starting point (left) 
+     to create a smooth loop */
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+    h3 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem; /* helps to see the emoji clearly */
+    }
+    
+    p {
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+    
+    ul {
+      list-style-type: none;
+      margin-bottom: 1.5rem;
+    }
+    
+    li {
+      margin-bottom: 0.8rem; 
+      display: flex;
+      line-height: 1.4;
+      font-size: 1.05rem;
+    }
+    
+    
+    .main-container {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: minmax(200px, auto);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    
+    #s1 {
+      grid-column: 1 / 7; /*it occupies space from 1 to 6 */
+      grid-row: 1 / 3;
+      background-color: #ffffff;
+      border-radius: 20px 0 20px 0;
+      border-left: 5px solid var(--green-theme);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    #s1::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle at top right, rgba(76, 175, 80, 0.2), transparent 70%);
+      z-index: 0;
+    }
+    
+    #s1 h3 {
+      color: var(--green-theme);
+    }
+    
+    #s2 {
+      grid-column: 7 / 13; /*from 7 to 12*/
+      grid-row: 1 / 2;
+      background-color: #ffffff;
+      border-radius: 0 20px 0 20px;
+      border-top: 5px solid var(--blue-theme);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    
+    #s2 h3 {
+      color: var(--blue-theme);
+    }
+    
+    #s3 {
+      grid-column: 7 / 13;
+      grid-row: 2 / 3;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%); /* i went to the clip-path website to  get this*/
+    }
+    
+    #s3 h3 {
+      color: var(--purple-theme);
+    }
+    
+    #s4 {
+      grid-column: 1 / 6;
+      grid-row: 3 / 4;
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+     
+    }
+    
+    #s4 h3 {
+      color: var(--orange-theme);
+      
+    }
+    
+    
+    
+    #s5 {
+      grid-column: 6 / 13;
+      grid-row: 3 / 4;
+      background: linear-gradient(to bottom right, #ffffff, #e6f7ff);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    #s5::after {
+      content: "";
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%; /* the circle*/
+      background-color: rgba(26, 188, 156, 0.1);
+      z-index: 0;
+    }
+    
+    #s5 h3 {
+      color: var(--teal-theme);
+    }
+    
+    #s6 {
+      grid-column: 1 / 13;
+      grid-row: 4 / 5;
+      background: linear-gradient(135deg, #ffffff 0%, #fff8e1 100%);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+    
+    #s6::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    
+    #s6 h3 {
+      color: var(--yellow-theme);
+      position: relative;
+      z-index: 1;
+    }
+    
+    #s6 p {
+      position: relative;
+      z-index: 1;
+    }
+    
+
+    .learn-more-button {
+      display: inline-block;
+      background: linear-gradient(45deg, var(--green-theme), var(--teal-theme));
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .learn-more-button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--teal-theme), var(--green-theme));
+      transition: all 0.4s ease;
+      z-index: -1;
+    }
+    
+    .learn-more-button:hover::before {
+      left: 0;
+    }
+    
+    .learn-more-button:hover {
+      transform: translateY(-3px);/*pops up by 3px*/
+      box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    }
+    
+    /* Eco-Bot Styles */
+    .eco-bot {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 100;
+      transition: transform 0.3s ease;
+    }
+    
+    .eco-bot img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid transparent;
+      background: linear-gradient(white, white) padding-box,
+                  linear-gradient(45deg, var(--blue-theme), var(--purple-theme)) border-box;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .eco-bot:hover {
+      transform: scale(1.1) rotate(10deg);
+    }
+    
+    
+    
+    .eco-bot:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    
+    /* Animation for sections */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    section {
+      animation: fadeInUp 0.8s ease-out forwards;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+.simple-footer {
+    background-color: #eaf7e1;
+    text-align: center; 
+    padding: 10px 0; 
+    font-size: 14px; 
+    color: #2d4a22; 
+    margin-top: 40px; 
+}
+    
+ 
+    
+   
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .main-container {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      
+      #s1 {
+        grid-column: 1 / 7;
+        grid-row: auto;
+      }
+      
+      #s2 {
+        grid-column: 1 / 7;
+        grid-row: auto;
+      }
+      
+      #s3 {
+        grid-column: 1 / 7;
+        grid-row: auto;
+      }
+      
+      #s4 {
+        grid-column: 1 / 7;
+        grid-row: auto;
+        transform: none;
+      }
+      
+      #s4 h3, #s4 ul {
+        transform: none;
+      }
+      
+      #s5 {
+        grid-column: 1 / 7;
+        grid-row: auto;
+      }
+      
+      #s6 {
+        grid-column: 1 / 7;
+        grid-row: auto;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .holder {
+        padding: 1rem;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      section {
+        padding: 1.5rem;
+      }
+      
+      .eco-bot img {
+        width: 60px;
+        height: 60px;
+      }
+    }
